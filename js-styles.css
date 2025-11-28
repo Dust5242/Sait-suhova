@@ -1,0 +1,249 @@
+/* Стили для Geolocation */
+.location-section {
+    background: rgba(13, 17, 23, 0.9);
+    border-radius: 15px;
+    padding: 30px;
+    margin: 30px 0;
+    border: 2px solid #00fff2;
+}
+
+.location-info {
+    background: rgba(0, 255, 242, 0.1);
+    padding: 20px;
+    border-radius: 10px;
+    margin-top: 15px;
+}
+
+.location-info h4 {
+    color: #00fff2;
+    margin-bottom: 15px;
+}
+
+.location-map {
+    margin-top: 15px;
+}
+
+.error-message {
+    background: rgba(255, 70, 85, 0.1);
+    color: #ff4655;
+    padding: 15px;
+    border-radius: 8px;
+    border-left: 4px solid #ff4655;
+}
+
+/* Стили для анимаций */
+.fade-in-scroll {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.6s ease;
+}
+
+.fade-in-scroll.animated {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.animated-title span {
+    display: inline-block;
+    opacity: 0;
+    animation: bounceIn 0.6s ease forwards;
+}
+
+@keyframes bounceIn {
+    0% {
+        opacity: 0;
+        transform: scale(0.3);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.05);
+    }
+    70% {
+        transform: scale(0.9);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* Стили для Fetch API */
+.fetch-section {
+    background: rgba(13, 17, 23, 0.9);
+    border-radius: 15px;
+    padding: 30px;
+    margin: 30px 0;
+    border: 2px solid #ff4655;
+}
+
+.fetch-success {
+    background: rgba(0, 255, 242, 0.1);
+    color: #00fff2;
+    padding: 20px;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.fetch-error {
+    background: rgba(255, 70, 85, 0.1);
+    color: #ff4655;
+    padding: 20px;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.fetch-success i, .fetch-error i {
+    font-size: 2rem;
+    margin-bottom: 10px;
+}
+
+/* Стили для XML каталога */
+.xml-section {
+    background: rgba(13, 17, 23, 0.9);
+    border-radius: 15px;
+    padding: 30px;
+    margin: 30px 0;
+    border: 2px solid #ffd700;
+}
+
+.cd-catalog {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.cd-item {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    padding: 20px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: 1px solid transparent;
+}
+
+.cd-item:hover {
+    transform: translateY(-5px);
+    border-color: #ffd700;
+    box-shadow: 0 5px 15px rgba(255, 215, 0, 0.3);
+}
+
+.cd-item.active {
+    background: rgba(255, 215, 0, 0.1);
+    border-color: #ffd700;
+}
+
+.cd-cover {
+    width: 60px;
+    height: 60px;
+    background: linear-gradient(135deg, #ffd700, #ff6b00);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 15px;
+    color: white;
+    font-size: 1.5rem;
+}
+
+.cd-info h4 {
+    color: #ffd700;
+    margin-bottom: 5px;
+}
+
+.cd-details {
+    margin-top: 15px;
+    padding-top: 15px;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.cd-details p {
+    margin: 5px 0;
+    font-size: 0.9rem;
+    color: #c9d1d9;
+}
+
+/* Стили для смены цвета фона */
+.color-section {
+    background: rgba(13, 17, 23, 0.9);
+    border-radius: 15px;
+    padding: 30px;
+    margin: 30px 0;
+    border: 2px solid #ff4655;
+    text-align: center;
+}
+
+.color-display {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    margin: 0 auto 20px;
+    border: 3px solid white;
+    box-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
+}
+
+.color-details {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 20px;
+    border-radius: 10px;
+    margin-top: 15px;
+}
+
+.color-details h3 {
+    color: #ff4655;
+    margin-bottom: 10px;
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+    .cd-catalog {
+        grid-template-columns: 1fr;
+    }
+    
+    .location-info, .fetch-success, .fetch-error {
+        padding: 15px;
+    }
+    
+    .color-display {
+        width: 80px;
+        height: 80px;
+    }
+}
+
+/* Эффекты для кнопок */
+.btn-animated {
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-animated::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.5s;
+}
+
+.btn-animated:hover::before {
+    left: 100%;
+}
+
+/* Прогресс бар для загрузки */
+.progress-bar {
+    width: 100%;
+    height: 4px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 2px;
+    overflow: hidden;
+    margin: 10px 0;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #ff4655, #00fff2);
+    width: 0%;
+    transition: width 0.3s ease;
+}

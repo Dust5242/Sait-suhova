@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="author" content="Ваше Имя">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Демо - Dota 2 Герои</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Основные стили из главной страницы + новые стили для JS */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.3)), 
+                        url('https://images.unsplash.com/photo-1542751371-adc38448a05e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80') no-repeat center center fixed;
+            background-size: cover;
+            color: #fff;
+            min-height: 100vh;
+            position: relative;
+            transition: background-color 1s ease;
+        }
+
+        body::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(to top, rgba(13, 17, 23, 1), transparent);
+            z-index: -1;
+        }
+
+        .navbar {
+            background: linear-gradient(135deg, #0d1117 0%, #1c2b4a 100%);
+            padding: 15px 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #ff4655;
+            text-shadow: 0 0 10px rgba(255, 70, 85, 0.5);
+        }
+
+        .logo i {
+            font-size: 2rem;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+
+        .nav-links a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 600;
+            padding: 8px 15px;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            background: rgba(255, 70, 85, 0.2);
+            color: #ff4655;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .page-header {
+            text-align: center;
+            padding: 40px 0;
+            background: rgba(13, 17, 23, 0.7);
+            border-radius: 15px;
+            margin-bottom: 50px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .page-header h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            background: linear-gradient(45deg, #ff4655, #00fff2);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 15px rgba(0, 255, 242, 0.3);
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background: linear-gradient(135deg, #ff4655 0%, #ce2a38 100%);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            box-shadow: 0 5px 15px rgba(255, 70, 85, 0.4);
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(255, 70, 85, 0.6);
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, #00fff2 0%, #00a8a8 100%);
+            box-shadow: 0 5px 15px rgba(0, 255, 242, 0.4);
+        }
+
+        .btn-secondary:hover {
+            box-shadow: 0 8px 20px rgba(0, 255, 242, 0.6);
+        }
+
+        /* Стили для JS секций */
+        .js-section {
+            background: rgba(13, 17, 23, 0.9);
+            border-radius: 15px;
+            padding: 30px;
+            margin: 30px 0;
+            border: 2px solid;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+
+        .js-section.animated {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .location-section { border-color: #00fff2; }
+        .fetch-section { border-color: #ff4655; }
+        .xml-section { border-color: #ffd700; }
+        .color-section { border-color: #ff4655; }
+        .animation-section { border-color: #00fff2; }
+
+        .js-section h2 {
+            color: inherit;
+            border-color: inherit;
+            margin-bottom: 15px;
+            font-size: 1.8rem;
+        }
+
+        .js-section h2 i {
+            margin-right: 10px;
+        }
+
+        .result-box {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 15px;
+            min-height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .location-info, .fetch-success {
+            background: rgba(0, 255, 242, 0.1);
+            color: #00fff2;
+            padding: 20px;
+            border-radius: 10px;
+            width: 100%;
+        }
+
+        .fetch-error, .error-message {
+            background: rgba(255, 70, 85, 0.1);
+            color: #ff4655;
+            padding: 20px;
+            border-radius: 10px;
+            width: 100%;
+        }
+
+        .cd-catalog {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .cd-item {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 1px solid transparent;
+        }
+
+        .cd-item:hover {
+            transform: translateY(-5px);
+            border-color: #ffd700;
+        }
+
+        .cd-item.active {
+            background: rgba(255, 215, 0, 0.1);
+            border-color: #ffd700;
+        }
+
+        .cd-cover {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #ffd700, #ff6b00);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 15px;
+            color: white;
+            font-size: 1.5rem;
+        }
+
+        .cd-details {
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            display: none;
+        }
+
+        .color-display {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            border: 3px solid white;
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
+        }
+
+        .color-details {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 15px;
+        }
+
+        .animated-title span {
+            display: inline-block;
+            opacity: 0;
+            animation: bounceIn 0.6s ease forwards;
+        }
+
+        @keyframes bounceIn {
+            0% { opacity: 0; transform: scale(0.3); }
+            50% { opacity: 1; transform: scale(1.05); }
+            70% { transform: scale(0.9); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+
+        .btn-animated {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-animated::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .btn-animated:hover::before {
+            left: 100%;
+        }
+
+        footer {
+            background: linear-gradient(135deg, #0d1117 0%, #1c2b4a 100%);
+            padding: 30px 0;
+            text-align: center;
+            margin-top: 60px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        @media (max-width: 768px) {
+            .cd-catalog {
+                grid-template-columns: 1fr;
+            }
+            .nav-container {
+                flex-direction: column;
+                gap: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Навигационное меню -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-dragon"></i>
+                <span>Dota 2 JS Демо</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Главная</a></li>
+                <li><a href="heroes.html" target="_blank">Герои</a></li>
+                <li><a href="#animations">Анимации</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container">
+        <!-- Заголовок страницы -->
+        <div class="page-header">
+            <h1 class="animated-title">JavaScript Демонстрация</h1>
+            <p>Интерактивные возможности сайта с использованием JavaScript</p>
+        </div>
+
+        <!-- Секция геолокации -->
+        <section id="geolocation" class="js-section location-section">
+            <h2><i class="fas fa-map-marker-alt"></i> Геолокация</h2>
+            <p>Определите ваше текущее местоположение с помощью браузера</p>
+            <button id="getLocationBtn" class="btn btn-animated">
+                <i class="fas fa-location-arrow"></i> Определить местоположение
+            </button>
+            <div id="locationResult" class="result-box">
+                <p>Нажмите кнопку, чтобы узнать ваши координаты</p>
+            </div>
+        </section>
+
+        <!-- Секция Fetch API -->
+        <section id="fetch" class="js-section fetch-section">
+            <h2><i class="fas fa-download"></i> Fetch API</h2>
+            <p>Загрузка контента с использованием современного Fetch API</p>
+            <button id="loadFetchBtn" class="btn btn-secondary btn-animated">
+                <i class="fas fa-file-download"></i> Загрузить данные
+            </button>
+            <div id="fetchResult" class="result-box">
+                <p>Нажмите кнопку, чтобы загрузить данные</p>
+            </div>
+        </section>
+
+        <!-- Секция XML парсера -->
+        <section id="xml" class="js-section xml-section">
+            <h2><i class="fas fa-compact-disc"></i> Музыкальный каталог</h2>
+            <p>Загрузка и отображение данных из XML файла</p>
+            <div id="xmlResult" class="result-box">
+                <p>Загрузка музыкального каталога...</p>
+            </div>
+        </section>
+
+        <!-- Секция смены цвета -->
+        <section id="colors" class="js-section color-section">
+            <h2><i class="fas fa-palette"></i> Смена цвета фона</h2>
+            <p>Динамическое изменение фона страницы</p>
+            <button id="changeColorBtn" class="btn btn-animated">
+                <i class="fas fa-magic"></i> Сменить цвет фона
+            </button>
+            <div id="colorInfo" class="result-box">
+                <p>Нажмите кнопку, чтобы изменить цвет фона</p>
+            </div>
+        </section>
+
+        <!-- Секция анимаций -->
+        <section id="animations" class="js-section animation-section">
+            <h2><i class="fas fa-film"></i> Анимации</h2>
+            <p>Различные анимационные эффекты на странице</p>
+            <div class="animation-demo">
+                <div class="animated-box" id="box1">Анимация 1</div>
+                <div class="animated-box" id="box2">Анимация 2</div>
+                <div class="animated-box" id="box3">Анимация 3</div>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <p>&copy; 2023 Dota 2 Герои - JavaScript Демо</p>
+        </div>
+    </footer>
+
+    <!-- Подключаем JavaScript файл -->
+    <script src="script.js"></script>
+</body>
+</html>
